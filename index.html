@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Jeden Tag eine mehr</title>
+<meta name="description" content="Liegestütze-Challenge 2027: am 1. Januar eine, dann jeden Tag eine mehr bis 365. Zum Abhaken, mit Serie, Kalender und Urkunden.">
+<meta name="theme-color" content="#1c4fb8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c4fb8'/%3E%3Cpath d='M8 17l6 6L25 10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(fonts/sofia-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(fonts/sofia-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2")}
+/* Turnhalle: blaue Wand, Holzboden, rote Matte */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1430);--ink:light-dark(#0d1a3d,#edf2ff);--leise:light-dark(#4c5878,#aab7db);--linie:light-dark(#cfd7ea,#2a3a6b);
+--wand:light-dark(#1c4fb8,#143783);--wand2:light-dark(#3a6bd0,#2450a8);--holz:light-dark(#efb972,#6b431d);--holz2:light-dark(#dda257,#573514);--aufholz:light-dark(#2b1703,#fff0dc);--rot:#d5281f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.gross{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1}
+h2{font-size:clamp(36px,5vw,50px)}
+button{font:700 17px/1.2 "Sofia Sans",system-ui,sans-serif;color:inherit;min-height:44px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}.innen{max-width:1180px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.halle{position:relative;overflow:hidden;background:var(--wand);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) 0}
+.halle .innen{display:grid;grid-template-columns:minmax(0,1fr)}
+.kopf{position:relative;z-index:2}
+.halle h1{font-size:clamp(32px,4.4vw,44px)}
+#datum{font-weight:600;margin-top:4px}
+.zahl{display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 16px;margin-top:14px}
+#zahl{font-size:clamp(190px,31vw,330px);line-height:.76;padding-top:.06em;font-variant-numeric:tabular-nums}
+.zahl span{font-size:clamp(32px,4vw,46px)}
+#spruch{max-width:30ch;margin:20px 0 18px;font-size:19px;line-height:1.4;min-height:2.8em}
+.aktion{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#haken{display:flex;align-items:center;gap:12px;background:var(--rot);color:#fff;font-size:22px;padding:15px 26px 15px 18px;min-height:62px;box-shadow:0 5px 0 #8e150f}
+#haken:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #8e150f}
+#haken:disabled{cursor:default}#haken.fertig{background:#fff;color:#123a8f;box-shadow:none}
+#haken svg{width:30px;height:30px;flex:none}
+#haken path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s}#haken.fertig path{stroke-dashoffset:0}
+#zurueck{background:#0d2c6e;color:#fff;padding:10px 16px}
+#status{font-size:15px;margin-top:12px;min-height:1.5em;max-width:44ch}
+#saetze{background:#fff;color:#0d1a3d;border-radius:10px;padding:14px 16px 16px;margin-top:16px;max-width:400px}
+#saetze .reihe{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#saetze .reihe b{min-width:2ch;text-align:center;font-size:20px}
+#saetze .reihe button{width:44px;background:#e3eafa;font-size:22px}
+.stepper{display:flex;align-items:center;gap:8px}
+.balken{height:14px;border-radius:7px;background:#dfe6f6;overflow:hidden;margin:12px 0 6px}.balken i{display:block;height:100%;width:0;background:#1c4fb8;transition:width .3s}
+#satz{width:100%;background:#1c4fb8;color:#fff;margin-top:10px;padding:12px}
+.bild{position:relative;z-index:1;align-self:end;margin-top:8px}
+.bild svg{display:block;width:100%;max-width:520px;margin-inline:auto;overflow:visible}
+.hoch{display:none}
+@media(min-width:620px){.halle .innen{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:20px}.kopf{padding-bottom:44px}.hoch{display:block}.bild svg{max-width:none}}
+#jubel.hopp{animation:hopp .42s ease-out 4 alternate}@keyframes hopp{to{translate:0 -26px}}
+.schnipsel{position:absolute;z-index:3;width:10px;height:16px;top:0;animation:fall var(--d) cubic-bezier(.2,.5,.6,1) forwards;pointer-events:none}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translate(var(--x),900px) rotate(var(--r))}}
+</style>
+<header class="halle" id="halle"><div class="innen">
+ <div class="kopf">
+  <h1>Jeden Tag eine mehr</h1>
+  <p id="datum">Tag 1 von 365</p>
+  <p class="zahl gross"><b id="zahl">1</b><span>Liegestütze</span></p>
+  <p id="spruch">Eine einzige. Dafür musst du dich nicht mal umziehen.</p>
+  <div class="aktion">
+   <button id="haken" disabled><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="5"/><path d="M8 15.5l5 5 9.500-11"/></svg><span id="hakentext">Abhaken</span></button>
+   <button id="zurueck" hidden>Rückgängig</button>
+  </div>
+  <div id="saetze" hidden>
+   <div class="reihe"><span>Pro Satz</span><span class="stepper"><button id="weniger" aria-label="Kleinere Sätze">−</button><b id="groesse">10</b><button id="mehr" aria-label="Größere Sätze">+</button></span></div>
+   <div class="balken"><i id="fuell"></i></div><span id="stand"></span>
+   <button id="satz">Satz geschafft</button>
+  </div>
+  <p id="status" role="status"></p>
+ </div>
+ <div class="bild"><svg viewBox="-20 -24 440 346" role="img" aria-label="Turnhalle mit einer Figur auf einer roten Matte vor einer Sprossenwand">
+  <rect x="-3000" y="222" width="7000" height="3000" style="fill:var(--holz)"/>
+  <g style="stroke:var(--holz2)" stroke-width="2"><path d="M-3000 236H4000M-3000 256H4000M-3000 284H4000M-3000 320H4000"/></g>
+  <path d="M-3000 308H4000" stroke="#fff" stroke-width="7" opacity=".85"/><path d="M-900 222L-1500 420M-330 222L-470 420M640 222L800 420" stroke="#1c4fb8" stroke-width="8"/>
+  <rect x="-3000" y="210" width="7000" height="12" fill="#0d2c6e"/>
+  <g id="sprossen"></g>
+  <path d="M6 306L420 306 430 300 -14 300Z" fill="#000" opacity=".18"/>
+  <path d="M22 250H384L412 290H-12Z" fill="#d5281f"/><path d="M22 250H384L388 256H18Z" fill="#ef5a4d"/><path d="M-12 290H412V302H-12Z" fill="#8e150f"/>
+  <ellipse id="schatten" cx="190" cy="272" rx="140" ry="8" fill="#7d110b" opacity=".55"/>
+  <g id="figur" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+  <g transform="translate(200 272) scale(.8)"><g id="jubel" visibility="hidden" stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path d="M-22 0L-12-122M24 0L12-122" stroke="#0b1a42" stroke-width="27"/><path d="M-22-2h-14M24-2h14" stroke="#fff" stroke-width="15"/>
+   <path d="M-20-206L-58-232L-62-288M20-206L58-232L62-288" stroke="#f0b58a" stroke-width="17"/><path d="M-20-204L-48-225M20-204L48-225" stroke="#fff" stroke-width="24"/>
+   <path d="M0-132V-196" stroke="#fff" stroke-width="54"/><path d="M19-132V-196" stroke="#cfdaf3" stroke-width="16"/>
+   <circle cy="-252" r="26" fill="#f0b58a"/><path d="M-26-256a26 26 0 0 1 52 0z" fill="#2b1a12"/><path d="M-25-258H25" stroke="#d5281f" stroke-width="8" stroke-linecap="butt"/>
+   <path d="M-9-247v2M9-247v2" stroke="#2b1a12" stroke-width="5"/><path d="M-10-238q10 11 20 0z" fill="#7d110b"/>
+  </g></g>
+ </svg></div>
+</div></header>
+
+<style>
+#offen{background:light-dark(#fde5e2,#4a1210);padding:16px max(5vw,16px)}
+#offen .innen{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}#offen button{background:var(--rot);color:#fff;padding:8px 14px}
+#werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;margin-bottom:40px}
+#werte div{border-top:3px solid var(--ink);padding-top:10px}#werte b{display:block;font-size:clamp(54px,8vw,76px);line-height:.9}#werte span{display:block;font-weight:700}#werte small{display:block;font-size:15px;color:var(--leise)}
+.monat{display:flex;align-items:center;gap:8px;margin-bottom:6px}.monat h2{flex:1}
+.monat button{width:48px;height:48px;background:var(--wand);color:#fff;font-size:22px}.monat button:disabled{opacity:.3;cursor:default}
+#summe{color:var(--leise);margin-bottom:16px}
+.woche,#tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.8vw,8px)}
+.woche{font-size:15px;font-weight:600;color:var(--leise);text-align:center;margin-bottom:6px}
+#tage button{position:relative;height:clamp(58px,9vw,82px);padding:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.500px var(--linie);color:var(--leise);display:flex;align-items:flex-end;justify-content:center}
+#tage b{font:700 clamp(27px,4.4vw,42px)/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;padding-bottom:7px}
+#tage small{position:absolute;top:4px;left:6px;font-size:13px;font-weight:600}
+#tage button:disabled{cursor:default}
+#tage .fehlt{color:light-dark(#b01d15,#ff9d95);box-shadow:inset 0 0 0 2px light-dark(#d5281f,#ff7d73)}
+#tage .heute{color:var(--ink);box-shadow:inset 0 0 0 4px var(--rot);background:linear-gradient(to top,light-dark(#c5d5f7,#2450a8) var(--p,0%),transparent var(--p,0%))}
+#tage .ja{background:var(--wand);color:#fff;box-shadow:none}#tage .ja.heute{box-shadow:inset 0 0 0 4px var(--rot)}
+#tage svg{position:absolute;top:6px;right:6px;width:16px;height:16px}
+@media(min-width:620px) and (max-width:959px){#werte{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:960px){.zwei{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}#werte{grid-template-columns:1fr;margin:0;align-content:space-between}}
+</style>
+<section id="offen" hidden><div class="innen"></div></section>
+<main>
+<section class="band"><div class="innen zwei">
+ <div id="werte">
+  <div><span>Serie</span><b class="gross" id="serie">0</b><small id="serie2">Tage am Stück</small></div>
+  <div><span>Insgesamt</span><b class="gross" id="gesamt">0</b><small>von 66.795 im Jahr</small></div>
+  <div><span>Abgehakt</span><b class="gross" id="anzahl">0</b><small>von 365 Tagen</small></div>
+  <div><span>Morgen</span><b class="gross" id="morgen">2</b><small id="morgen2">Samstag</small></div>
+ </div>
+ <div>
+  <div class="monat"><h2 id="monat">Januar</h2><button id="vor" aria-label="Voriger Monat">←</button><button id="nach" aria-label="Nächster Monat">→</button></div>
+  <p id="summe"></p>
+  <div class="woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+  <div id="tage"></div>
+ </div>
+</div></section>
+
+<style>
+.rampe{background:var(--wand);color:#fff}
+#blicktext{font-size:19px;margin:10px 0 22px;max-width:52ch;min-height:3em}
+#rampe{display:block;width:100%;height:clamp(200px,32vw,340px)}#rampe text{fill:#fff;font:700 15px "Sofia Sans",system-ui,sans-serif}
+#blick{width:100%;height:44px;margin:4px 0 0;accent-color:#efb972;cursor:pointer}
+</style>
+<section class="band rampe"><div class="innen">
+ <h2>So steigt es bis Silvester</h2>
+ <p id="blicktext"></p>
+ <svg id="rampe" role="img" aria-label="Rampe der täglichen Liegestütze von 1 am 1. Januar bis 365 am 31. Dezember"></svg>
+ <input type="range" id="blick" min="1" max="365" value="100" aria-label="Tag im Jahr auswählen">
+</div></section>
+
+<style>
+.urkunden{background:var(--holz);color:var(--aufholz)}
+#urkunden{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+@media(min-width:560px) and (max-width:899px){#urkunden{grid-template-columns:repeat(2,minmax(0,1fr))}#urkunden article:last-child{grid-column:span 2}}
+@media(min-width:900px){#urkunden{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#urkunden article{position:relative;border:2px dashed light-dark(#a86f28,#b07a42);padding:18px 76px 18px 18px;min-height:112px}
+#urkunden h3{font-size:30px}#urkunden p{font-size:16px;margin-top:4px}
+#urkunden svg{position:absolute;right:16px;top:20px;width:48px;height:62px;color:light-dark(#a86f28,#b07a42)}
+#urkunden .da{background:#fff;color:#0d1a3d;border:2px solid #fff;outline:2px solid #1c4fb8;outline-offset:-9px}#urkunden .da svg{color:#d5281f}
+.fuss{margin-top:28px;max-width:62ch}
+.mit{margin-top:36px;padding-top:24px;border-top:2px solid light-dark(#a86f28,#b07a42);max-width:62ch}.mit h3{font-size:30px;margin-bottom:6px}
+#link{background:var(--wand);color:#fff;padding:12px 20px;margin-top:14px}#linkfeld{display:block;width:100%;height:44px;margin-top:12px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:#0d1a3d;font:16px "Sofia Sans",system-ui,sans-serif}
+</style>
+<section class="band urkunden"><div class="innen">
+ <h2>Urkunden</h2>
+ <div id="urkunden"></div>
+ <p class="fuss">Die Zahl muss nicht am Stück sein. Über den Tag verteilt zählt genauso, und verpasste Tage kannst du im Kalender nachtragen.</p>
+ <div class="mit">
+  <h3>Aufs andere Gerät mitnehmen</h3>
+  <p>Deine Haken liegen nur hier in diesem Browser. Öffne den Link auf dem anderen Gerät, dann kommen sie dort dazu.</p>
+  <button id="link">Link mit meinem Stand kopieren</button>
+  <input id="linkfeld" readonly hidden aria-label="Link mit deinem Stand">
+  <p id="linkinfo" role="status"></p>
+ </div>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),J=2027,ALLE=365,TAG=864e5,START=Date.UTC(J,0,1);
+const de=n=>n.toLocaleString('de-DE'),summe=n=>n*(n+1)/2;
+const dat=n=>new Date(START+(n-1)*TAG),key=n=>dat(n).toISOString().slice(0,10);
+const fmt=(n,o)=>dat(n).toLocaleDateString('de-DE',{timeZone:'UTC',...o}),kurz=n=>fmt(n,{day:'numeric',month:'long'});
+const jetzt=()=>{const d=new Date();return Math.min(ALLE,Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/TAG)+1))};
+const HAKEN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg>';
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let heute=jetzt(),tage={},groesse=10,monat=dat(heute).getUTCMonth(),blick=heute<70?100:Math.min(ALLE,heute+30);
+let laeuft=false,vorher=null;
+const bereit=true,darf=true,PLATZ='liegestuetze-2027';
+
+/* Sprüche */
+const ERSTE=['Eine einzige. Dafür musst du dich nicht mal umziehen.','Doppelt so viele wie gestern. Klingt brutal, sind aber zwei.','Drei. Das Abhaken dauert fast länger.','Vier Stück, vielleicht zehn Sekunden Arbeit.','Fünf. Ab heute kannst du sie auch in Sätze aufteilen.','Sechs. Danach hast du schon 21 zusammen, wenn du nichts ausgelassen hast.','Tag sieben. Damit ist die erste Woche voll.','Acht. Langsam zählt das als Training.','Neun. Morgen wird es zweistellig.','Zweistellig. Wenn es zieht, mach zweimal fünf.'];
+const SPAETER=[n=>`Gestern gingen ${n-1}. Heute kommt genau eine dazu.`,n=>`In Zehnersätzen sind das ${Math.ceil(n/10)} Runden. Fang mit der ersten an.`,n=>`Am 1. Januar war es eine. Heute sind es ${n}.`,n=>`Die Hälfte sind ${Math.ceil(n/2)}. Mach die jetzt, den Rest später.`,()=>'Keine Lust ist okay. Mach einen Satz und schau dann weiter.',n=>`Morgen sind es ${n+1}. Heute ist es also noch leichter.`,n=>`Mit heute sind ${Math.floor(n/ALLE*100)} Prozent des Jahres rum. Der Haken gehört dazu.`,()=>'Runter, hoch, abhaken. Mehr ist heute nicht zu tun.'];
+const DANACH=[n=>`Erledigt. Morgen sind es ${n+1}.`,n=>`${n} geschafft. Du darfst wieder sitzen.`,()=>'Haken dran. Den Rest des Tages hast du frei.',n=>`Sauber. Für die ${n+1} ist morgen Zeit.`];
+const spruch=(n,ja)=>ja?(n===ALLE?'365. Du hast es wirklich bis Silvester durchgezogen.':n===1?'Erledigt. Morgen sind es zwei.':DANACH[n%DANACH.length](n)):n===ALLE?'Die letzte Runde. 365 in Sätzen, und dann ist Silvester.':n<=10?ERSTE[n-1]:SPAETER[n%SPAETER.length](n);
+
+const reps=n=>tage[n]?.reps||0,ja=n=>!!tage[n]?.fertig;
+
+/* Figur */
+const L=49,mix=(a,b,t)=>a+(b-a)*t;
+function figur(t){
+ const A=[62,262],S=[mix(292,304,t),mix(176,234,t)],H=[300,270];
+ const ell=(s,h)=>{const dx=h[0]-s[0],dy=h[1]-s[1],d=Math.min(97,Math.hypot(dx,dy)),o=Math.sqrt(L*L-d*d/4);return[(s[0]+h[0])/2-dy/d*o,(s[1]+h[1])/2+dx/d*o]};
+ const P=[mix(A[0],S[0],.5),mix(A[1],S[1],.5)-3],E=ell(S,H),w=Math.atan2(S[1]-A[1],S[0]-A[0]),K=[S[0]+Math.cos(w)*40,S[1]+Math.sin(w)*40-5];
+ const l=(a,b,c,s)=>`<path d="M${a.map(v=>v.toFixed(1))}L${b.map(v=>v.toFixed(1))}" stroke="${c}" stroke-width="${s}"/>`,m=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)],v=(a,x,y)=>[a[0]+x,a[1]+y];
+ $('figur').innerHTML=l(v(S,-8,0),v(E,-12,-3),'#c98a5f',15)+l(v(E,-12,-3),v(H,-14,-6),'#c98a5f',13)
+ +l(v(A,8,-5),P,'#07102b',20)+l(A,P,'#0b1a42',23)+`<path d="M${A[0]-6} ${A[1]-12}L${A[0]-2} ${A[1]+8}" stroke="#fff" stroke-width="15"/>`
+ +l(P,S,'#fff',40)+l(v(P,2,12),v(S,0,12),'#cfdaf3',14)
+ +l(S,E,'#f0b58a',17)+l(E,H,'#f0b58a',14)+l(H,v(H,12,2),'#f0b58a',12)+l(S,m(S,E,.5),'#fff',24)
+ +`<g transform="translate(${K[0]} ${K[1]}) rotate(${w*57.3+22})"><circle r="23" fill="#f0b58a"/><path d="M-20 12A23 23 0 0 1 18-15L10-9Q-8-8-9 4Z" fill="#2b1a12"/><path d="M-21-8L21-10" stroke="#d5281f" stroke-width="7" stroke-linecap="butt"/><path d="M11-1v2" stroke="#2b1a12" stroke-width="5"/><path d="M9 11q5 3 9-1" stroke="#7d110b" stroke-width="3"/></g>`;
+ $('schatten').setAttribute('rx',140+t*14);
+}
+function zeigFigur(jubel){$('figur').setAttribute('visibility',jubel?'hidden':'visible');$('jubel').setAttribute('visibility',jubel?'visible':'hidden');$('schatten').setAttribute('rx',jubel?52:140);if(!jubel)figur(0)}
+function turnen(n){return new Promise(ok=>{
+ if(ruhig)return ok();
+ const r=Math.min(n,5),dauer=r*(r>2?480:800);let t0;zeigFigur(false);
+ const f=z=>{t0??=z;const p=Math.min(1,(z-t0)/dauer);figur((1-Math.cos(p*r*2*Math.PI))/2);$('zahl').textContent=Math.max(1,Math.round(p*n));p<1?requestAnimationFrame(f):ok()};
+ requestAnimationFrame(f);setTimeout(ok,dauer+600)})}
+function konfetti(){if(ruhig)return;const c=['#efb972','#fff','#d5281f','#7fa4f0'];
+ for(let i=0;i<46;i++){const s=document.createElement('i');s.className='schnipsel';s.style.cssText=`left:${Math.random()*100}%;background:${c[i%4]};--d:${1.6+Math.random()*1.6}s;--x:${Math.random()*120-60}px;--r:${Math.random()*900}deg;animation-delay:${Math.random()*.4}s`;s.onanimationend=()=>s.remove();$('halle').append(s)}
+ const j=$('jubel');j.classList.remove('hopp');j.getBoundingClientRect();j.classList.add('hopp')}
+
+/* Speichern im Browser */
+function speichern(){
+ try{localStorage.setItem(PLATZ,JSON.stringify({tage:Object.fromEntries(Object.keys(tage).map(n=>[n,reps(n)])),groesse}));return true}
+ catch{sag('Dein Browser speichert hier nichts. Bist du im privaten Modus?');return false}}
+function eintrag(n,r){n=Math.round(+n);r=Math.round(+r);return n>=1&&n<=ALLE&&r>0?[n,{reps:Math.min(r,n),fertig:r>=n}]:null}
+function laden(){
+ let d={};try{d=JSON.parse(localStorage.getItem(PLATZ))||{}}catch{}
+ tage=Object.fromEntries(Object.entries(d.tage||{}).map(([n,r])=>eintrag(n,r)).filter(Boolean));
+ const g=Math.round(+d.groesse);if(g>=1&&g<=100)groesse=g}
+function setz(n,r){
+ const e=eintrag(n,r);if(e)tage[n]=e[1];else delete tage[n];
+ if(speichern())sag('');navigator.storage?.persist?.().catch(()=>{});zeig()}
+
+/* Stand als Link: "1-44,45.20" heißt Tag 1 bis 44 fertig, an Tag 45 erst 20 */
+function alsText(){const t=[];for(let n=1;n<=ALLE;n++){if(ja(n)){const a=n;while(ja(n+1))n++;t.push(a===n?a:a+'-'+n)}else if(reps(n))t.push(n+'.'+reps(n))}return t.join(',')}
+function ausLink(){
+ const m=location.hash.match(/^#stand=([\d.,-]+)$/);if(!m)return;
+ let neu=0;const nimm=(n,r)=>{const e=eintrag(n,r);if(e&&e[1].reps>reps(n)){tage[n]=e[1];neu++}};
+ for(const t of m[1].split(',')){if(t.includes('.')){const[n,r]=t.split('.');nimm(n,r)}else{const[a,b=a]=t.split('-').map(Number);for(let n=Math.max(1,a);n<=Math.min(ALLE,b);n++)nimm(n,n)}}
+ history.replaceState(null,'',location.pathname+location.search);
+ if(neu&&!speichern())return;sag(neu?`${neu} ${neu===1?'Tag':'Tage'} übernommen.`:'Hier war schon alles eingetragen.')}
+const sag=t=>{$('status').textContent=t};
+
+async function schaffen(){
+ if(laeuft||!darf||ja(heute))return;
+ const n=heute;laeuft=true;vorher=reps(n);$('haken').disabled=true;
+ setz(n,n);await turnen(n);laeuft=false;zeig();
+ if(ja(n))konfetti();
+}
+
+/* Anzeige */
+function serie(){let n=ja(heute)?heute:heute-1,s=0;while(n>0&&ja(n)){s++;n--}return s}
+function laengste(){let m=0,s=0;for(let n=1;n<=heute;n++){s=ja(n)?s+1:0;m=Math.max(m,s)}return m}
+function zeig(){
+ const f=ja(heute),r=reps(heute),an=bereit&&darf;
+ $('datum').textContent=`${fmt(heute,{weekday:'long',day:'numeric',month:'long'})}, Tag ${heute} von 365`;
+ if(!laeuft){$('zahl').textContent=heute;$('spruch').textContent=spruch(heute,f);zeigFigur(f)
+  $('haken').classList.toggle('fertig',f);$('haken').disabled=!an||f;$('hakentext').textContent=f?'Geschafft':r?'Rest auch geschafft':'Abhaken';
+  $('zurueck').hidden=!f||!an;$('saetze').hidden=f||!an||heute<5}
+ const rest=heute-r,g=Math.min(groesse,rest);
+ $('groesse').textContent=groesse;$('weniger').disabled=groesse<=1;$('mehr').disabled=groesse>=100;
+ $('fuell').style.width=r/heute*100+'%';$('stand').textContent=r?`${r} von ${heute}, noch ${rest}`:`${heute} in ${Math.ceil(heute/groesse)} ${heute>groesse?'Sätzen':'Satz'}`;
+ $('satz').textContent=`Satz geschafft: +${g}`;
+
+ const alle=Object.keys(tage).map(Number),fertig=alle.filter(ja).length,gesamt=alle.reduce((s,n)=>s+reps(n),0),s=serie(),m=laengste();
+ $('serie').textContent=s;$('serie2').textContent=(s===1?'Tag':'Tage')+' am Stück'+(m>s?`, längste ${m}`:'');
+ $('gesamt').textContent=de(gesamt);$('anzahl').textContent=fertig;
+ $('morgen').textContent=heute<ALLE?heute+1:'0';$('morgen2').textContent=heute<ALLE?fmt(heute+1,{weekday:'long'}):'Du bist durch';
+
+ const fehlt=[];if(bereit)for(let n=heute-1;n>0;n--)if(!ja(n))fehlt.push(n);
+ $('offen').hidden=!fehlt.length||!darf;
+ $('offen').firstElementChild.innerHTML=`<b>Noch offen:</b>`+fehlt.slice(0,4).map(n=>`<button data-n="${n}">${n} vom ${kurz(n)} nachholen</button>`).join('')+(fehlt.length>4?`<span>und ${fehlt.length-4} weitere im Kalender</span>`:'');
+ kalender();rampe();urkunden(fertig,gesamt);
+}
+function kalender(){
+ const von=(Date.UTC(J,monat,1)-START)/TAG+1,bis=(Date.UTC(J,monat+1,1)-START)/TAG,leer=(dat(von).getUTCDay()+6)%7;
+ $('monat').textContent=fmt(von,{month:'long'});$('vor').disabled=monat===0;$('nach').disabled=monat===11;
+ let voll=0,d=0,h='<span></span>'.repeat(leer);
+ for(let n=von;n<=bis;n++){d++;voll+=reps(n);
+  const c=ja(n)?'ja':n<heute&&bereit?'fehlt':'',wort=ja(n)?'abgehakt':n>heute?'kommt noch':n===heute?'heute':'offen';
+  h+=`<button data-n="${n}" class="${c}${n===heute?' heute':''}" style="--p:${Math.round(reps(n)/n*100)}%" ${n>heute||!bereit||!darf?'disabled':''} aria-pressed="${ja(n)}" aria-label="${kurz(n)}, ${n} Liegestütze, ${wort}"><small>${d}.</small><b>${n}</b>${ja(n)?HAKEN:''}</button>`}
+ const fokus=document.activeElement?.closest?.('#tage button')?.dataset.n;
+ $('tage').innerHTML=h;if(fokus)$('tage').querySelector(`[data-n="${fokus}"]`)?.focus();
+ $('summe').textContent=`${de(voll)} von ${de(summe(bis)-summe(von-1))} Liegestützen in diesem Monat`;
+}
+function rampe(){
+ const s=$('rampe'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const o=34,y=n=>H-(H-o)*n/ALLE,w=W/ALLE,x=n=>(n-1)*w;let b='';
+ for(const k in tage){const n=+k,r=reps(n);b+=`<rect x="${x(n)}" y="${y(r)}" width="${w+.4}" height="${H-y(r)}"/>`}
+ const bx=x(blick)+w/2,hx=x(heute)+w/2;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=`<path d="M0 ${H}L${W} ${o}V${H}Z" style="fill:var(--wand2)"/><g fill="#efb972">${b}</g>
+ <text x="${W}" y="18" text-anchor="end">365 an Silvester</text>
+ <path d="M${hx} ${y(heute)}V${y(heute)-26}" stroke="#efb972" stroke-width="2"/><circle cx="${Math.max(5,hx)}" cy="${y(heute)-26}" r="5" fill="#efb972"/>${Math.abs(bx-hx)>12?`<text x="${hx<W*.8?Math.max(5,hx)+10:hx-10}" y="${y(heute)-31}" text-anchor="${hx<W*.8?'start':'end'}">heute ${heute}</text>`:''}
+ <path d="M${bx} ${H}V${y(blick)}" stroke="#fff" stroke-width="2"/><circle cx="${bx}" cy="${y(blick)}" r="7" fill="#fff"/>${bx<W-50&&blick>25?`<text x="${bx+12}" y="${y(blick)+20}">${blick}</text>`:''}`;
+ $('blick').value=blick;
+ $('blicktext').textContent=blick===1?'Am 1. Januar fängst du mit einer an. Schieb den Regler, um vorauszuschauen.':`Am ${kurz(blick)} sind es ${blick} an einem Tag. Zusammen hast du dann ${de(summe(blick))} gemacht, wenn du keinen Tag auslässt.`;
+}
+const SIEGEL='<svg viewBox="0 0 48 62" aria-hidden="true"><path d="M12 36L6 62l10-6 6 6 2-20 2 20 6-6 10 6-6-26z" fill="currentColor" opacity=".7"/><circle cx="24" cy="22" r="21" fill="currentColor"/><circle cx="24" cy="22" r="15" fill="none" stroke="#fff" stroke-width="2"/>';
+const ZIELE=[['Angefangen',1,0,'Der erste Haken'],['Erste Woche',7,0,'7 Tage abgehakt'],['Erste 100',0,100,'100 Liegestütze insgesamt'],['Teilnehmerurkunde',31,0,'31 Tage abgehakt'],['Erste 1.000',0,1000,'1.000 insgesamt'],['Siegerurkunde',100,0,'100 Tage abgehakt'],['Die 10.000',0,10000,'10.000 insgesamt'],['Halbzeit',183,0,'183 Tage abgehakt'],['Ehrenurkunde',365,0,'Alle 365 Tage']];
+function urkunden(f,g){
+ $('urkunden').innerHTML=ZIELE.map(([t,d,s,wie])=>{const da=d?f>=d:g>=s;let p=d;if(!d)while(summe(p)<s)p++;
+  return`<article class="${da?'da':''}"><h3>${t}</h3><p>${wie}<br>${da?'Geschafft':'Nach Plan am '+kurz(p)}</p>${SIEGEL}${da?'<path d="M17 22l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg></article>`}).join('');
+}
+
+/* Bedienung */
+$('haken').onclick=schaffen;
+$('zurueck').onclick=()=>{setz(heute,vorher&&vorher<heute?vorher:0);vorher=null};
+$('satz').onclick=()=>{const r=reps(heute)+groesse;r>=heute?schaffen():setz(heute,r)};
+let warte;const stell=d=>{groesse=Math.min(100,Math.max(1,groesse+d));zeig();clearTimeout(warte);warte=setTimeout(speichern,500)};
+$('weniger').onclick=()=>stell(-1);$('mehr').onclick=()=>stell(1);
+$('vor').onclick=()=>{monat--;kalender()};$('nach').onclick=()=>{monat++;kalender()};
+$('tage').onclick=e=>{const n=+e.target.closest('button')?.dataset.n;if(!n||laeuft)return;n===heute&&!ja(n)?schaffen():setz(n,ja(n)?0:n)};
+$('offen').onclick=e=>{const n=+e.target.closest('button')?.dataset.n;if(n)setz(n,n)};
+$('blick').oninput=e=>{blick=+e.target.value;rampe()};
+const ro=new ResizeObserver(()=>rampe());ro.observe($('rampe'));
+const neuerTag=()=>{const n=jetzt();if(n!==heute&&!laeuft){const war=dat(heute).getUTCMonth();heute=n;vorher=null;if(monat===war)monat=dat(n).getUTCMonth();zeig()}};
+setInterval(neuerTag,20000);document.addEventListener('visibilitychange',neuerTag);
+
+$('link').onclick=async()=>{const t=alsText();if(!t){$('linkinfo').textContent='Noch nichts abgehakt, also gibt es noch nichts mitzunehmen.';return}
+ const u=location.origin+location.pathname+'#stand='+t,f=$('linkfeld');f.value=u;f.hidden=false;
+ try{await navigator.clipboard.writeText(u);$('linkinfo').textContent='Kopiert. Schick ihn dir aufs andere Gerät.'}catch{f.select();$('linkinfo').textContent='Markier den Link und kopier ihn.'}};
+addEventListener('storage',e=>{if(e.key===PLATZ&&!laeuft){laden();zeig()}});addEventListener('hashchange',()=>{ausLink();zeig()});
+
+/* Start */
+$('sprossen').innerHTML=(()=>{const r=(a,b)=>{let h='';for(let y=a;y<b;y+=27)h+=`<path d="M212 ${y}H376" stroke="#7a4717" stroke-width="10"/><path d="M212 ${y-2}H376" stroke="#d99a50" stroke-width="6"/>`;return h};
+ const p=(y,h)=>[204,370].map(x=>`<rect x="${x}" y="${y}" width="15" height="${h}" fill="#c07f38"/><rect x="${x+10}" y="${y}" width="5" height="${h}" fill="#8f5a20"/>`).join('');
+ return`<g class="hoch">${r(-200,-20)}${p(-216,206)}</g>${r(-11,205)}${p(-22,244)}`})();
+laden();ausLink();zeig();
+}
+</script>
+</body>
+</html>
